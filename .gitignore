@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/recordings/
+data/db/
+data/inspections/
+data/logs/
+*.sqlite*
+config/admin_pin.txt

@@ -1,0 +1,5 @@
+Leé AGENTS.md y el estado de mi proyecto. Quiero empezar en simulación. Preguntame si prefiero la demo o un proyecto nuevo y si quiero que desarrolles por mí, trabajemos juntos o me enseñes. No te conectes a equipos. Antes de desarrollar, definamos la aplicación, revisemos los equipos disponibles y los necesarios, y confirmemos juntos la lista de materiales.
+
+Read AGENTS.md and my project status. Start in simulation. Ask whether I want the demo or a new project and whether to build for me, work together or teach me. Do not connect to devices. Before development, define the application, review existing and required equipment and confirm the bill of materials together.
+
+Leia AGENTS.md e o estado do meu projeto. Comece em simulação. Pergunte se prefiro a demo ou um novo projeto e se quero que desenvolva por mim, trabalhe comigo ou me ensine. Não conecte equipamentos. Antes de desenvolver, vamos definir a aplicação, identificar os equipamentos disponíveis e necessários e confirmar juntos a lista de materiais.

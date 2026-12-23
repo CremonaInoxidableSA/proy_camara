@@ -1,0 +1,23 @@
+{
+  "kit": "ifm Starter Kit – AL159x Node-RED",
+  "name": "AL159x Node-RED",
+  "kind": "al",
+  "default": "AL1591",
+  "text": {
+    "demoTitle": [
+      "Estación IO-Link",
+      "IO-Link station",
+      "Estação IO-Link"
+    ],
+    "descr": [
+      "Explorá ocho puertos y probá un flujo importable de Node-RED con tres escenarios.",
+      "Explore eight ports and test an importable Node-RED flow with three scenarios.",
+      "Explore oito portas e teste um fluxo importável do Node-RED com três cenários."
+    ]
+  },
+  "version": "0.1.2",
+  "date": "2026-12-17",
+  "stage": "internal prototype",
+  "hardware_validated": false,
+  "deployment": false
+}

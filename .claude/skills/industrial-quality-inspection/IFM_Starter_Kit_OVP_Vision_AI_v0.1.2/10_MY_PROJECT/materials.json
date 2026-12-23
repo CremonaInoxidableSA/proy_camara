@@ -1,0 +1,20 @@
+{
+  "application": null,
+  "stage": "pending",
+  "brand_requests": {},
+  "recommendation_shown": false,
+  "confirmed": false,
+  "reason": "New project. Define the application and confirm the parts list with the customer.",
+  "review_if_needed": [
+    "processing_unit",
+    "camera",
+    "lighting",
+    "mounting",
+    "capture_adapter",
+    "optional_io_link_master",
+    "trigger",
+    "power",
+    "cabling"
+  ],
+  "items": []
+}

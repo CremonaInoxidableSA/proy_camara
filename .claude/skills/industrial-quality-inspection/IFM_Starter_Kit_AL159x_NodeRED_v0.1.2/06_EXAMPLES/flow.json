@@ -1,0 +1,155 @@
+[
+  {
+    "id": "a159000000000001",
+    "type": "tab",
+    "label": "ifm AL159x · SIM",
+    "disabled": false,
+    "info": "Local synthetic data. No device access."
+  },
+  {
+    "id": "a159000000000002",
+    "z": "a159000000000001",
+    "type": "inject",
+    "name": "normal",
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "a159000000000005"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "normal",
+    "payloadType": "str",
+    "once": false,
+    "repeat": "",
+    "crontab": ""
+  },
+  {
+    "id": "a159000000000003",
+    "z": "a159000000000001",
+    "type": "inject",
+    "name": "alarm",
+    "x": 110,
+    "y": 180,
+    "wires": [
+      [
+        "a159000000000005"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "alarm",
+    "payloadType": "str",
+    "once": false,
+    "repeat": "",
+    "crontab": ""
+  },
+  {
+    "id": "a159000000000004",
+    "z": "a159000000000001",
+    "type": "inject",
+    "name": "offline",
+    "x": 110,
+    "y": 240,
+    "wires": [
+      [
+        "a159000000000005"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "offline",
+    "payloadType": "str",
+    "once": false,
+    "repeat": "",
+    "crontab": ""
+  },
+  {
+    "id": "a159000000000005",
+    "z": "a159000000000001",
+    "type": "function",
+    "name": "8 × SIM",
+    "x": 360,
+    "y": 180,
+    "wires": [
+      [
+        "a159000000000006"
+      ]
+    ],
+    "func": "// Node-RED Function · synthetic signals only\nconst mode = (msg.req && msg.req.query && msg.req.query.scenario) || msg.payload || \"normal\";\nif (![\"normal\",\"alarm\",\"offline\"].includes(mode)) {\n    msg.statusCode = 400;\n    msg.payload = {error:\"normal | alarm | offline\"};\n    return msg;\n}\nconst t = Date.now();\nconst temp = mode===\"offline\" ? null : mode===\"alarm\" ? 88 : 52+Math.sin(t/8000)*4;\nconst values = [temp,5.1,68,22];\nmsg.payload = {\n    source:\"SIM\", utc:new Date(t).toISOString(),\n    ports:Array.from({length:8},(_,i)=>({\n        port:i+1, value:i<4 ? values[i] : null,\n        unit:[\"°C\",\"bar\",\"%\",\"L/min\"][i] || \"\",\n        quality:i>=4?\"UNUSED\":values[i]===null?\"BAD\":\"SIM\"\n    })),\n    alarm:temp===null?\"COMM\":temp>=80?\"HIGH\":\"OK\"\n};\nreturn msg;\n",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a159000000000008",
+    "z": "a159000000000001",
+    "type": "function",
+    "name": "8 × SIM",
+    "x": 360,
+    "y": 340,
+    "wires": [
+      [
+        "a159000000000009"
+      ]
+    ],
+    "func": "// Node-RED Function · synthetic signals only\nconst mode = (msg.req && msg.req.query && msg.req.query.scenario) || msg.payload || \"normal\";\nif (![\"normal\",\"alarm\",\"offline\"].includes(mode)) {\n    msg.statusCode = 400;\n    msg.payload = {error:\"normal | alarm | offline\"};\n    return msg;\n}\nconst t = Date.now();\nconst temp = mode===\"offline\" ? null : mode===\"alarm\" ? 88 : 52+Math.sin(t/8000)*4;\nconst values = [temp,5.1,68,22];\nmsg.payload = {\n    source:\"SIM\", utc:new Date(t).toISOString(),\n    ports:Array.from({length:8},(_,i)=>({\n        port:i+1, value:i<4 ? values[i] : null,\n        unit:[\"°C\",\"bar\",\"%\",\"L/min\"][i] || \"\",\n        quality:i>=4?\"UNUSED\":values[i]===null?\"BAD\":\"SIM\"\n    })),\n    alarm:temp===null?\"COMM\":temp>=80?\"HIGH\":\"OK\"\n};\nreturn msg;\n",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a159000000000006",
+    "z": "a159000000000001",
+    "type": "debug",
+    "name": "SIM / payload",
+    "x": 610,
+    "y": 180,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "a159000000000007",
+    "z": "a159000000000001",
+    "type": "http in",
+    "name": "GET /ifm-kit-sim/v1",
+    "x": 140,
+    "y": 340,
+    "wires": [
+      [
+        "a159000000000008"
+      ]
+    ],
+    "url": "/ifm-kit-sim/v1",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "a159000000000009",
+    "z": "a159000000000001",
+    "type": "http response",
+    "name": "JSON",
+    "x": 610,
+    "y": 340,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  }
+]

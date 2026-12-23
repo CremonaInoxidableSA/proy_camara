@@ -1,0 +1,14 @@
+{
+  "AL1590": {
+    "width": 800,
+    "height": 480,
+    "ports": 8,
+    "product": "https://www.ifm.com/us/en/product/AL1590"
+  },
+  "AL1591": {
+    "width": 800,
+    "height": 480,
+    "ports": 8,
+    "product": "https://www.ifm.com/us/en/product/AL1591"
+  }
+}

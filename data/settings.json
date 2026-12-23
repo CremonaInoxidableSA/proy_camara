@@ -1,0 +1,40 @@
+{
+  "segmentation": {
+    "threshold": 8.0,
+    "l_weight": 0.05,
+    "min_area_frac": 0.02,
+    "max_area_frac": 0.95,
+    "morph_kernel": 3,
+    "border_margin_px": 1,
+    "downscale": 2,
+    "mm_per_px": 0.48473967684021546,
+    "size_check": true,
+    "size_tolerance": 0.05,
+    "size_excess_check": true,
+    "size_excess_tolerance": 0.04
+  },
+  "live": {
+    "inspect_frames_per_track": 3,
+    "inspect_every_n_frames": 3,
+    "max_inferences_per_frame": 2,
+    "count_line_frac": 0.5,
+    "count_axis": "x",
+    "count_on": "live",
+    "live_min_frames": 3,
+    "live_leave_frames": 3,
+    "aggregate": "mean",
+    "min_sharpness_ratio": 0.5,
+    "min_frame_gap": 2,
+    "decision_wait_frames": 12
+  },
+  "tracking": {
+    "iou_match": 0.2,
+    "max_center_dist_frac": 0.25,
+    "max_age_frames": 10,
+    "min_hits": 3
+  },
+  "sku_id": {
+    "top_k": 3,
+    "unknown_slack": 0.05
+  }
+}

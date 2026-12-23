@@ -1,0 +1,23 @@
+{
+  "kit": "ifm Starter Kit – OVP Vision & AI",
+  "name": "OVP Vision & AI",
+  "kind": "ovp",
+  "default": "OVP800",
+  "text": {
+    "demoTitle": [
+      "Conteo de piezas",
+      "Parts counting",
+      "Contagem de peças"
+    ],
+    "descr": [
+      "Contá piezas en una imagen, ajustá el umbral y simulá un disparo IO-Link.",
+      "Count parts in a picture, adjust the threshold and simulate an IO-Link trigger.",
+      "Conte peças em uma imagem, ajuste o limiar e simule um disparo IO-Link."
+    ]
+  },
+  "version": "0.1.2",
+  "date": "2026-12-17",
+  "stage": "internal prototype",
+  "hardware_validated": false,
+  "deployment": false
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspección de calidad</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Etapas">
+    <div class="brand"><b>Inspección de calidad</b><span>Mortadelas empaquetadas</span></div>
+    <a href="#/panel" data-r="panel"><span class="n"></span>Panel</a>
+    <div class="sep"></div>
+    <a href="#/camara" data-r="camara"><span class="n">1</span>Cámara y calibración</a>
+    <a href="#/productos" data-r="productos"><span class="n">2</span>Productos y entrenamiento</a>
+    <a href="#/probar" data-r="probar"><span class="n">3</span>Probar con imágenes</a>
+    <a href="#/vivo" data-r="vivo"><span class="n">4</span>Inspección en vivo</a>
+    <div class="sep"></div>
+    <a href="#/registros" data-r="registros"><span class="n"></span>Registros</a>
+    <a href="#/metricas" data-r="metricas"><span class="n"></span>Métricas y validación</a>
+    <div class="foot" id="rail-foot"></div>
+  </nav>
+  <div class="main">
+    <header class="topbar" id="topbar">
+      <div class="stat"><b id="tb-cam">—</b><span>Cámara</span></div>
+      <div class="stat"><b id="tb-fps">—</b><span>FPS medido</span></div>
+      <div class="stat"><b id="tb-ml">—</b><span>Red neuronal</span></div>
+      <div class="stat"><b id="tb-live">—</b><span>En vivo</span></div>
+      <div class="job" id="tb-job"></div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

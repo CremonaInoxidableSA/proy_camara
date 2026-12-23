@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ifm Starter Kit · OVP Vision & AI 0.1.2</title>
+<link rel="stylesheet" href="05_SIMULATOR/style.css"></head>
+<body>
+<header><img src="ASSETS/ifm_logo.png" alt="ifm"><b>OVP Vision & AI</b><span class="muted">Starter Kit · 0.1.2</span><div class="space"></div><select id="lang" aria-label="Idioma / Language / Idioma"><option>ES</option><option>EN</option><option>PT</option></select><button class="theme"></button></header>
+<main id="home">
+<div class="eyebrow">ifm Starter Kit &nbsp; / &nbsp; OVP Vision & AI</div>
+<h1 data-t="welcome"></h1><p data-t="intro"></p>
+<strong data-t="slogan"></strong>
+<section class="choices">
+<article><div class="number">01 &nbsp; / &nbsp; DEMO</div><h2 data-t="demo"></h2><p data-t="descr"></p><button class="primary" id="demo" data-t="try"></button></article>
+<article><div class="number">02 &nbsp; / &nbsp; CODEX</div><h2 data-t="new"></h2><p data-t="emptyIntro"></p><button id="new" data-t="empty"></button></article>
+</section>
+<section class="help"><h3 data-t="start"></h3><p data-t="instructions"></p><button id="copy" data-t="copy"></button> <a id="guide" data-t="guide"></a> · <a href="https://www.ifm.com/us/en/product/OVP800" data-t="catalog"></a><p id="prompt"></p></section>
+</main>
+<main hidden id="sim">
+<section id="bar"><button id="back" data-t="back"></button><select id="models" aria-label="OVP Vision & AI"></select><button id="case" data-t="frame"></button><button id="scale">1:1</button><div class="space"></div><span id="mode"></span></section>
+<div id="viewport"><div id="holder"><div id="shell">
+<div id="left" class="keys"></div>
+<div id="lcd"><div id="top"><img src="ASSETS/ifm_logo.png" alt="ifm"><b id="title"></b><span class="space"></span><span id="flag"></span><time></time><button class="theme"></button></div>
+<section id="content"></section><nav></nav></div>
+<div id="right" class="keys"></div>
+</div></div></div>
+<section id="actions"></section><p id="note"></p>
+</main>
+<script src="05_SIMULATOR/config.js"></script><script src="05_SIMULATOR/words.js"></script><script src="05_SIMULATOR/app.js"></script>
+</body></html>

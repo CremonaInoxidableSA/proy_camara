@@ -1,0 +1,20 @@
+# Versiones instaladas y verificadas (2026-12-22)
+numpy==2.5.5
+opencv-python==5.1.0.95
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pyyaml==6.0.5
+psutil==7.2.2
+cv2_enumerate_cameras==1.4.0
+SQLAlchemy==2.1.10
+python-multipart==0.0.37
+# PyTorch con CUDA 12.6: su lista de arquitecturas incluye sm_61 (GTX 1050), verificado con
+# torch.cuda.get_arch_list(). Instalar desde el índice de PyTorch:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# Sin GPU funciona igual en CPU (más lento).
+torch==2.14.1
+torchvision==0.29.1
+# Pruebas
+pytest==9.2.0
+httpx==0.29.0

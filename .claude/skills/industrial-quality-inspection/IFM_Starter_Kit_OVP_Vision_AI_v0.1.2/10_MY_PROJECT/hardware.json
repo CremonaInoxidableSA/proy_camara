@@ -1,0 +1,6 @@
+{
+  "devices": [],
+  "state": "pending",
+  "reason": "Simulation only",
+  "next": "Confirm model, serial, interfaces, firmware and authorization before connecting"
+}

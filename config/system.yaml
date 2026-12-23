@@ -1,0 +1,96 @@
+# Configuración del sistema. Los parámetros por SKU (margen de umbral, versión activa) viven en la base
+# de datos y se editan desde la interfaz. Lo que se ajusta en Calibración se guarda en data/settings.json
+# y tiene prioridad sobre este archivo.
+data_dir: data
+camera:
+  type: webcam            # webcam | video_file
+  # Webcam USB actual (medido 2026-12-22): "USB2.0 PC CAMERA" 18EC:3399, máx 640x480 @ 30 FPS,
+  # sin control de exposición ni de foco (foco fijo). Se selecciona por nombre, no por índice.
+  device_name: "USB2.0 PC CAMERA"
+  device_vid_pid: "18EC:3399"
+  device_index: 0          # solo si device_name/device_vid_pid son null
+  backend: dshow           # dshow | msmf | any. DSHOW abre en <2 s; MSMF tarda ~15 s en este equipo
+  width: 640
+  height: 480
+  fps: 30
+  fourcc: MJPG            # MJPG permite 720p/1080p a 30 FPS en USB 2.0
+  # null = no tocar. La webcam actual no acepta exposición/foco manual (set() devuelve False).
+  auto_exposure: null
+  exposure: null          # valor del driver (log2 segundos: -6 ≈ 1/64 s)
+  autofocus: null
+  focus: null             # null = no tocar
+  gain: null
+  video_path: null        # usado si type: video_file
+  video_loop: true
+  video_realtime: true    # reproduce al FPS del archivo
+reconnect:
+  initial_delay_s: 0.5
+  max_delay_s: 5.0
+  read_failures_before_reconnect: 10
+stream:
+  jpeg_quality: 80
+  max_fps: 15             # fps del visor web (no afecta la captura)
+api:                      # sin autenticación: usar solo en la red local, nunca expuesto a Internet
+  host: 0.0.0.0
+  port: 8000
+recording:
+  output_dir: data/recordings
+  codec: mp4v
+
+segmentation:             # producto vs banda blanca (ajustable en vivo desde Calibración)
+  threshold: 11           # distancia de color mínima para considerar "producto"
+  l_weight: 0.15          # peso de la luminosidad (bajo = ignora sombras)
+  min_area_frac: 0.01
+  max_area_frac: 0.95
+  morph_kernel: 7
+  border_margin_px: 4
+  downscale: 2
+  size_check: true        # defecto "tamaño" si falta un pedazo (área o largo menor que el SKU)
+  size_tolerance: 0.05    # faltante tolerado, sumado a la peor sana del SKU (fracción)
+  size_excess_check: true # defecto "excedente" si el largo supera al del SKU
+  size_excess_tolerance: 0.03   # excedente de largo tolerado, sumado a la mayor sana del SKU
+normalization:            # recorte canónico que ve el modelo (cambiarlo obliga a reentrenar)
+  crop_width: 448
+  crop_height: 192
+  pad_frac: 0.04
+anomaly:                  # PatchCore
+  backbone: wide_resnet50_2
+  feature_dim: 1024
+  weights: IMAGENET1K_V1
+  max_bank_patches: 30000    # banco completo hasta este tamaño; por encima, coreset greedy
+  # cuda: pedido 2026-12-23 (antes cpu, mientras la GPU estuvo limitada a 10 W / 139 MHz y el análisis
+  # llegó a >7 s por cuadro). Si CUDA no se puede usar, el programa avisa en el log y sigue en CPU.
+  device: cuda            # auto | cuda | cpu
+  blur_sigma: 4
+  rot180_augment: true
+  cv_folds: 5
+  threshold_quantile: 0.99   # cuantil de puntajes sanos fuera de muestra
+  default_margin: 0.15       # umbral = cuantil x (1 + margen); editable por SKU
+  edge_ignore_frac: 0.03
+  test_fraction: 0.2
+  min_train_samples: 3
+  batch_size: 8
+sku_id:
+  top_k: 3
+  unknown_slack: 0.05
+tracking:
+  iou_match: 0.2
+  max_center_dist_frac: 0.25
+  max_age_frames: 15
+  min_hits: 3
+live:
+  inspect_frames_per_track: 5
+  inspect_every_n_frames: 3
+  max_inferences_per_frame: 2
+  count_line_frac: 0.5
+  count_axis: x
+  count_on: line          # line = al cruzar la línea virtual | exit = al salir del cuadro | live = sin línea
+  live_min_frames: 3      # modo live: cuadros completos del producto para decidir
+  live_leave_frames: 3    # modo live: cuadros seguidos incompleto (saliendo) para decidir con lo juntado
+  aggregate: median
+performance:             # uso del equipo
+  cudnn_benchmark: false  # sólo GPU; encendido alarga el inicio del vivo si la GPU está limitada
+  process_priority: above_normal   # normal | above_normal | high (Windows)
+  infer_batch: 0          # cuadros por pasada de la red en vivo (0 = live.max_inferences_per_frame)
+  warmup_batches: false
+  cpu_threads: 0          # hilos de la red en CPU (0 = núcleos físicos - 1)

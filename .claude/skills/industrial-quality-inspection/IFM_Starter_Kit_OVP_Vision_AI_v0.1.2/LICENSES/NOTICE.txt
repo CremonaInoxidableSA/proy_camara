@@ -1,0 +1,2 @@
+ifm Starter Kit · 0.1.2 · Prototipo interno para evaluación.
+Marca y logo ifm pertenecen a sus titulares. No se otorga licencia de redistribución pública en esta versión. Sin manuales, binarios, modelos ni runtimes de terceros incluidos. Los enlaces externos pertenecen a sus editores. Revisar derechos y condiciones antes de publicar.

@@ -1,0 +1,15 @@
+{
+ "mode":"simulation",
+ "processor":{"model":"OVP800","serial":null,"firmware":null,"runtime":null},
+ "camera_options":[
+  {"family":"O3R","example":"O3R225","path":"OVP / compatible port, verify 2D and XYZ streams separately"},
+  {"family":"O2D","example":"O2D502","path":"Ethernet / verify application and image output"},
+  {"family":"O2I","example":"O2I513","path":"Ethernet / PCIC profile, result and JPEG availability"},
+  {"family":"O2U","example":"O2U540","path":"Ethernet or IO-Link process result, verify variant"},
+  {"family":"ZB08","example":"ZB0861","path":"Ethernet / verify stream, codec and latency"},
+  {"family":"O2M","example":"O2M201","path":"Analog PAL / compatible capture adapter required"}
+ ],
+ "camera":null,
+ "optional_iolink":{"enabled":false,"model":null,"serial":null,"port":null,"signal":"trigger","map":null},
+ "pending":"No devices selected. Confirm hardware, optics, lighting, firmware, runtime, trigger mapping and authorization."
+}

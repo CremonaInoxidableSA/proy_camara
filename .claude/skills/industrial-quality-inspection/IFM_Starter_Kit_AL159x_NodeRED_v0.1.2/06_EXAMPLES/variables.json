@@ -1,0 +1,12 @@
+[
+  {
+    "name": "P1",
+    "value": 54,
+    "unit": "°C"
+  },
+  {
+    "name": "P2",
+    "value": 5,
+    "unit": "bar"
+  }
+]
